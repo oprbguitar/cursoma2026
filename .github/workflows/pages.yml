@@ -29,7 +29,11 @@ jobs:
           find src -name '*.js' -print0 | xargs -0 -n1 node --check
           echo "Todos los módulos pasan la validación de sintaxis."
 
+      # enablement: true habilita GitHub Pages por API si aún no lo está,
+      # evitando el paso manual en Settings → Pages.
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - uses: actions/upload-pages-artifact@v3
         with:
