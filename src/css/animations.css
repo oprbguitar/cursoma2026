@@ -1,0 +1,49 @@
+/* animations.css — keyframes y utilidades de movimiento */
+
+@keyframes float1{0%{transform:translate(0,0) scale(1)}100%{transform:translate(6vw,7vh) scale(1.14)}}
+@keyframes float2{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-7vw,-5vh) scale(.88)}}
+@keyframes float3{0%{transform:translate(0,0) scale(1)}100%{transform:translate(5vw,-8vh) scale(1.2)}}
+
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes slideIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
+@keyframes popIn{from{opacity:0;transform:scale(.96) translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes shimmer{0%{background-position:-800px 0}100%{background-position:800px 0}}
+@keyframes drawLine{from{stroke-dashoffset:var(--len,1000)}to{stroke-dashoffset:0}}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@keyframes countUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.view{animation:fadeUp .34s var(--ease)}
+.stagger>*{animation:fadeUp .42s var(--ease) backwards}
+.stagger>*:nth-child(1){animation-delay:.02s}
+.stagger>*:nth-child(2){animation-delay:.06s}
+.stagger>*:nth-child(3){animation-delay:.1s}
+.stagger>*:nth-child(4){animation-delay:.14s}
+.stagger>*:nth-child(5){animation-delay:.18s}
+.stagger>*:nth-child(6){animation-delay:.22s}
+.stagger>*:nth-child(7){animation-delay:.26s}
+.stagger>*:nth-child(8){animation-delay:.3s}
+.stagger>*:nth-child(n+9){animation-delay:.34s}
+
+/* Reveal on scroll */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.reveal.is-in{opacity:1;transform:none}
+
+/* Diagramas SVG animados */
+.svg-anim path[data-draw]{stroke-dasharray:var(--len,1000);stroke-dashoffset:var(--len,1000)}
+.svg-anim.is-in path[data-draw]{animation:drawLine 1.5s var(--ease) forwards}
+.svg-anim.is-in path[data-draw]:nth-of-type(2){animation-delay:.2s}
+.svg-anim.is-in path[data-draw]:nth-of-type(3){animation-delay:.4s}
+.svg-anim.is-in path[data-draw]:nth-of-type(4){animation-delay:.6s}
+
+.phva-rot{transform-origin:50% 50%;animation:spinSlow 34s linear infinite}
+
+.skeleton{background:linear-gradient(90deg,var(--surface-2) 25%,var(--surface-3) 50%,var(--surface-2) 75%);background-size:800px 100%;animation:shimmer 1.4s infinite;border-radius:var(--r-sm)}
+
+.count{animation:countUp .5s var(--ease) backwards}
+
+/* Hover lift genérico */
+.lift{transition:transform var(--dur) var(--ease),box-shadow var(--dur)}
+.lift:hover{transform:translateY(-3px);box-shadow:var(--sh-md)}

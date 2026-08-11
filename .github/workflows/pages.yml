@@ -1,0 +1,43 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: ["main", "claude/iso-45001-lead-auditor-bykk05"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validar sintaxis de los módulos JS
+        run: |
+          set -e
+          find src -name '*.js' -print0 | xargs -0 -n1 node --check
+          echo "Todos los módulos pasan la validación de sintaxis."
+
+      # enablement: true habilita GitHub Pages por API si aún no lo está,
+      # evitando el paso manual en Settings → Pages.
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
